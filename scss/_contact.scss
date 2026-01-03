@@ -1,0 +1,37 @@
+@use 'variables' as *;
+.contact-content {
+	max-width: 600px;
+	margin: 0 auto;
+	text-align: center;
+}
+.contact-links {
+	display: flex;
+	justify-content: center;
+	gap: 2rem;
+	margin-top: 2rem;
+	flex-wrap: wrap;
+}
+.contact-link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-decoration: none;
+	color: $dark;
+	transition: all 0.3s ease;
+	&:hover {
+		color: $primary;
+		transform: scale(1.1);
+	}
+}
+.contact-icon {
+	width: 60px;
+	height: 60px;
+	background: $primary;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: $color_2;
+	font-size: 1.5rem;
+	margin-bottom: 0.5rem;
+}

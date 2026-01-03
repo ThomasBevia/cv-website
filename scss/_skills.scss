@@ -1,0 +1,71 @@
+@use 'variables' as *;
+.skill-card {
+	display: flex;
+	flex-direction: column;
+	grid-gap: 15px;
+	background: white;
+	padding: 2rem;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+	transition: all 0.3s ease;
+	p {
+		display: flex;
+		align-items: center;
+		flex: 1;
+	}
+	&:hover {
+		transform: translateY(-10px);
+		box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+	}
+	h3 {
+		color: $primary;
+		margin-bottom: 1rem;
+		font-size: 1.3rem;
+	}
+}
+.skill-cards{
+	display: grid;
+	grid-gap: 15px;
+	grid-template-columns: repeat(2, 1fr);
+	margin: 15px 20px;
+	.skill-card{
+		padding: 20px;
+	}
+}
+.skill-bar {
+	background: #e2e8f0;
+	height: 10px;
+	border-radius: 5px;
+	margin-top: 0.5rem;
+	overflow: hidden;
+}
+.skill-progress {
+	height: 100%;
+	background: linear-gradient(90deg, $primary, $accent);
+	border-radius: 5px;
+	transition: width 1s ease;
+}
+
+.splide__slide{
+	h3{
+		
+	}
+}
+
+.splide__pagination{
+	bottom: -15px;
+	transform: translateY(100%);
+}
+
+.splide__arrows{
+	.splide__arrow{
+		&.splide__arrow--prev{
+			left: -15px;
+			transform: translate(-100%, -50%);
+		}
+		&.splide__arrow--next{
+			right: -15px;
+			transform: translate(100%, -50%);
+		}
+	}
+}

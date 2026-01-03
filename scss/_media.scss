@@ -1,0 +1,21 @@
+@use "sass:map";
+@use "sass:math";
+
+@mixin media($from: null, $to: null) {
+  @if $from != null and $to != null {
+    // De X à Y
+    @media (min-width: $from) and (max-width: $to - 1px) {
+      @content;
+    }
+  } @else if $from != null {
+    // À partir de X
+    @media (min-width: $from) {
+      @content;
+    }
+  } @else if $to != null {
+    // Jusqu'à Y
+    @media (max-width: $to - 1px) {
+      @content;
+    }
+  }
+}
