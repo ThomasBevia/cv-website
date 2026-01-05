@@ -1,3 +1,4 @@
+import { cats, skills } from "./data/skills-data.js";
 $(document).ready(()=>{
     const observerOptions = {
             threshold: 0.1,
@@ -48,13 +49,47 @@ $(document).ready(()=>{
 
         window.addEventListener('scroll', debouncedUpdate);
 
-        var skills = new Splide( '.splide', {
+        var containerSkills = $('#competences').find('.splide__list');
+        var skillsByCategory = {};
+        skills.forEach(function(s){
+            var catName = s.categorie.nom;
+            if(!skillsByCategory[catName]){
+                skillsByCategory[catName] = {
+                    'categorie' : s.categorie,
+                    'skills' : [],
+                };
+            }
+            skillsByCategory[catName]['skills'].push(s);
+        });
+
+        for(const skill in skillsByCategory){
+            var contentHTML = `
+                    <div class="splide__slide">
+                    <h3>${skillsByCategory[skill].categorie.nom}</h3>
+                    <div class="skill-cards">`
+                    ;
+               skillsByCategory[skill].skills.forEach(function(s){
+                        contentHTML += `
+                        <div class="skill-card">
+                            <h3>${s.nom}</h3>
+                            <p>${s.desc}</p>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="width: ${s.percent} %"></div>
+                            </div>
+                        </div>`
+                        ;
+               });   
+               contentHTML += `</div> </div>`;            
+                            
+                containerSkills.append(contentHTML);
+        }
+
+        var skillsSplide = new Splide( '.splide', {
         type   : 'slide',
         perPage: 1,
         type: 'fade'
         } );
-        skills.mount();
-
+        skillsSplide.mount();
 
 
         //////// DARK MODE
