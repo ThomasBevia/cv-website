@@ -1,17 +1,22 @@
 @use 'variables' as *;
+@use "media" as *;
 $heightCard: 450px;
 
-.projects-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-	gap: 2rem;
+.splide-project {
 	perspective: 1000px;
+	@include media($from:$desktop){
+		.splide__track{
+			padding: 40px !important;
+			margin: -40px;
+		}
+	}
 }
 .project-card {
 	position: relative;
 	transform-style: preserve-3d;
 	transition: all 0.6s ease;
-	height: $heightCard;
+	max-height: $heightCard;
+	height: 70vh;
 	.card-front {
 		background: white;
 		z-index: 2;
@@ -22,8 +27,10 @@ $heightCard: 450px;
 		transform: rotateY(180deg);
 		z-index: 1;
 	}
-	&:hover {
-		box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+	@include media($from:$desktop){
+		&:hover {
+			box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+		}
 	}
 }
 .retour {
@@ -182,7 +189,7 @@ $heightCard: 450px;
 	font-size: 3rem;
 }
 .project-info {
-	padding: 1.5rem;
+	padding: 15px;
 	flex: 1;
 	display: flex;
 	flex-direction: column;
@@ -190,6 +197,9 @@ $heightCard: 450px;
 	h3 {
 		color: $dark;
 		margin-bottom: 0.5rem;
+	}
+	p{
+		color: $color_4;
 	}
 }
 .project-tags {
@@ -204,4 +214,10 @@ $heightCard: 450px;
 	border-radius: 20px;
 	font-size: 0.85rem;
 	color: $primary;
+}
+
+@include media($to:$tablet){
+	.splide-project{
+		margin-top: 100px;
+	}
 }

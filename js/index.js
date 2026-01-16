@@ -1,4 +1,5 @@
 import { cats, skills } from "./data/skills-data.js";
+import { projects } from "./data/project-data.js"
 $(document).ready(()=>{
     const observerOptions = {
             threshold: 0.1,
@@ -16,11 +17,6 @@ $(document).ready(()=>{
         document.querySelectorAll('section').forEach(section => {
             observer.observe(section);
         });
-
-        $('.savoir-plus, .retour').on('click', function(){
-            var e = $(this).parent().parent();
-            e.toggleClass('opened');
-        })
         
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -44,6 +40,31 @@ $(document).ready(()=>{
             }
         }
 
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu au clic en dehors
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target)) {
+                menuToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+            }
+        });
+    
+
         const debouncedUpdate = _.debounce(updateNav, 10);
         window.addEventListener('load', updateNav);
 
@@ -62,10 +83,13 @@ $(document).ready(()=>{
             skillsByCategory[catName]['skills'].push(s);
         });
 
+        var containerProject = $('#projets').find('.splide__list');
+
         for(const skill in skillsByCategory){
             var contentHTML = `
                     <div class="splide__slide">
-                    <h3>${skillsByCategory[skill].categorie.nom}</h3>
+                    <div class="container-cards">
+                    <h3 class="category-name">${skillsByCategory[skill].categorie.nom}</h3>
                     <div class="skill-cards">`
                     ;
                skillsByCategory[skill].skills.forEach(function(s){
@@ -79,17 +103,89 @@ $(document).ready(()=>{
                         </div>`
                         ;
                });   
-               contentHTML += `</div> </div>`;            
+               contentHTML += `</div> </div> </div>`;            
                             
                 containerSkills.append(contentHTML);
         }
 
-        var skillsSplide = new Splide( '.splide', {
-        type   : 'slide',
+        projects.forEach(function(p){
+            var contentHTMLProject = `
+            <div class="splide__slide">
+                <div class="project-card-container">
+                    <div class="project-card">
+                        <div class="card-front card-face">`;
+            if(p.links.length){
+                contentHTMLProject += `<div class="savoir-plus">
+                    <span>En savoir plus</span>
+                    </div>`;
+            }
+
+            contentHTMLProject += `
+                    <div class="project-img">🌐</div>
+                    <div class="project-info">
+                        <h3>${p.nom}</h3>
+                        <p>${p.desc}</p>
+                        <div class="project-tags">`;
+            p.tags.forEach(function(tag){
+                contentHTMLProject += `
+                <span class="tag">${tag}</span>
+                `
+            });
+            contentHTMLProject += `</div>
+                            </div>
+                            </div>`;
+            if(p.links.length){
+                contentHTMLProject += `
+                <div class="card-back card-face">
+                        <div class="retour">
+                        <span>Retour</span>
+                        </div>
+                    <div class="toggle-list">
+                        <h3>Mes réalisations ✨</h3>
+                        <div class="list-sites">`;
+                        p.links.forEach(function(link){
+                            contentHTMLProject += `
+                            <a href="${link.url}" target="_blank">${link.nom}</a>
+                            `;
+                        });
+                        contentHTMLProject += `</div>
+                                        </div>
+                                        </div>`;
+            }
+            contentHTMLProject += `</div>
+                            </div>
+                            </div>`;
+
+            containerProject.append(contentHTMLProject);
+        });
+
+        $('.savoir-plus, .retour').on('click', function(){
+            var e = $(this).parent().parent();
+            e.toggleClass('opened');
+        });
+
+        var skillsSplide = new Splide( '.splide-skills', {
         perPage: 1,
         type: 'fade'
         } );
         skillsSplide.mount();
+
+         var projectSplide = new Splide( '.splide-project', {
+        type   : 'slide',
+        perPage: 3,
+        gap: '30px',
+        breakpoints: {
+            1200: {
+              perPage: 2,
+             
+            },
+            767: {
+              perPage: 1,
+          
+            }
+        }
+        } );
+        projectSplide.mount();
 
 
         //////// DARK MODE

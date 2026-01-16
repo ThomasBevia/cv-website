@@ -15,17 +15,22 @@
 <body>
     <nav>
         <div class="relative">
-            <ul>
-            <li><a href="#accueil">Accueil</a></li>
-            <li><a href="#apropos">À propos</a></li>
-            <li><a href="#competences">Compétences</a></li>
-            <li><a href="#projets">Projets</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
-            <span class="icon sun">☀️</span>
-            <span class="icon moon hidden">🌙</span>
-        </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#competences">Compétences</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+                <span class="icon sun">☀️</span>
+                <span class="icon moon hidden">🌙</span>
+            </button>
         </div>
     </nav>
 
@@ -46,12 +51,12 @@
                 <img src="img/yanis.png">
             </div>
             <div>
-                <h3 style="font-size: 1.8rem; margin-bottom: 1rem; color: var(--primary);">Bonjour !</h3>
-                <p style="font-size: 1.1rem; color: var(--gray); line-height: 1.8;">
+                <h3>Bonjour !</h3>
+                <p>
                     Je suis un intégrateur web passionné en fin d'études, spécialisé dans la création d'interfaces modernes et responsive. 
                     J'aime transformer des maquettes en expériences web fluides et accessibles.
                 </p>
-                <p style="font-size: 1.1rem; color: var(--gray); margin-top: 1rem; line-height: 1.8;">
+                <p>
                     Actuellement à la recherche de nouvelles opportunités pour mettre mes compétences au service de projets innovants.
                 </p>
             </div>
@@ -62,7 +67,7 @@
     <section id="competences" class="">
         <div class="container">
             <h2>Compétences</h2>
-            <div class="splide">
+            <div class="splide splide-skills">
                 <div class="splide__track">
                     <div class="splide__list"></div>
                 </div>
@@ -73,94 +78,12 @@
     <section id="projets">
         <div class="container">
             <h2>Projets</h2>
-        <div class="projects-grid">
-            <div class="project-card-container">
-                <div class="project-card">
-                <div class="card-front card-face">
-                        <div class="savoir-plus">
-                        <span>En savoir plus</span>
-                        </div>
-                    <div class="project-img">🛒</div>
-                    <div class="project-info">
-                        <h3>Sites E-commerce</h3>
-                        <p>Création de sites e-commerce <b>Prestashop</b> personnalisés avec intégration de modules, gestion catalogue avancée et tunnel de conversion optimisé.</p>
-                        <div class="project-tags">
-                            <span class="tag">HTML</span>
-                            <span class="tag">SCSS</span>
-                            <span class="tag">JS</span>
-                            <span class="tag">PHP</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-back card-face">
-                        <div class="retour">
-                        <span>Retour</span>
-                        </div>
-                    <div class="toggle-list">
-                        <h3>Mes réalisations ✨</h3>
-                        <div class="list-sites">
-                            <a href="https://www.babin-nutrition.com/" target="_blank">Babin nutrition</a>
-                            <a href="https://tout-baigne.fr/fr/" target="_blank">Tout baigne</a>
-                            <a href="https://acta-boardsports.com/fr/" target="_blank">Acta</a>
-                            <a href="https://fibranatur.fr/" target="_blank">Fibranatur</a>
-                            <a href="https://sante-sauvage.com/fr/" target="_blank">Santé sauvage</a>
-                        </div>
+            <div class="splide splide-project">
+                <div class="splide__track">
+                    <div class="splide__list">
                     </div>
                 </div>
             </div>
-            </div>
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-front card-face">
-                        <div class="savoir-plus">
-                        <span>En savoir plus</span>
-                        </div>
-                        <div class="project-img">🌐</div>
-                        <div class="project-info">
-                            <h3>Sites vitrines</h3>
-                            <p>Réalisation de sites vitrines <b>WordPress</b> élégants et fonctionnels, adaptés aux besoins spécifiques de chaque client avec une navigation intuitive.</p>
-                            <div class="project-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">SCSS</span>
-                                <span class="tag">JS</span>
-                                <span class="tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card-back card-face">
-                            <div class="retour">
-                            <span>Retour</span>
-                            </div>
-                        <div class="toggle-list">
-                            <h3>Mes réalisations ✨</h3>
-                            <div class="list-sites">
-                                <a href="https://aff-groupe.com/" target="_blank">AFF Group</a>
-                                <a href="https://www.helloprojets.fr/" target="_blank">Hello projets</a>
-                                <a href="https://www.boutdupontdelarn.fr/" target="_blank">Bout du pont de l'Arn</a>
-                                <a href="https://www.serenitarn.fr/" target="_blank">Sérénitarn</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-card-container">
-                <div class="project-card">
-                    <div class="card-front card-face">
-                        <div class="project-img">🛠️</div>
-                        <div class="project-info">
-                            <h3>Tickets de maintenance</h3>
-                            <p>Réalisation de tickets dans le cadre de l'entretien des sites internets clients</p>
-                            <div class="project-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">SCSS</span>
-                                <span class="tag">JS</span>
-                                <span class="tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
         </div>
     </section>
 
