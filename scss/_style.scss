@@ -20,18 +20,42 @@
 }
 
 :root {
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8fafc;
+    /* Couleurs principales */
+    --primary: #6366f1; /* Indigo moderne */
+    --primary-dark: #4f46e5;
+    --primary-light: #818cf8;
+    
+    /* Couleurs d'accentuation */
+    --accent: #06b6d4; /* Cyan tech */
+    --accent-dark: #0891b2;
+    
+    /* Couleurs de fond */
+    --bg-opposite: #0f172a; /* Slate très sombre */
+    --bg-dark-secondary: #1e293b;
+    --bg-primary: #f8fafc;
+    --bg-light-secondary: #f1f5f9;
+    
+    /* Texte */
+    --text-opposite: #f8fafc;
+    --text-dark-secondary: #cbd5e1;
     --text-primary: #1e293b;
-    --text-secondary: black;
-	--accent: #2563eb;
+    --text-light-secondary: #475569;
+    
+    /* Dégradés */
+    --gradient-primary: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+    --gradient-accent: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+
+	--boxshadow: rgba(0, 0, 0, 0.2);
 }
 
 [data-theme="dark"] {
     --bg-primary: #0f172a;
     --bg-secondary: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: white;
+	--bg-opposite: #f8fafc;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+	--text-opposite: #1e293b;
+	--boxshadow: rgba(255, 255, 255, 0.1);
 }
 
 html {
@@ -53,9 +77,9 @@ nav {
 	position: fixed;
 	top: 0;
 	width: 100%;
-	background: rgba(255, 255, 255, 0.95);
+	background: var(--bg-primary);
 	backdrop-filter: blur(10px);
-	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	box-shadow: 0 2px 10px var(--boxshadow);
 	z-index: 1000;
 	transition: all 0.5s ease;
 	height: $navHeight;
@@ -69,7 +93,7 @@ nav {
 		margin: 0 auto;
 	}
 	a {
-		color: $dark;
+		color: var(--text-secondary);
 		text-decoration: none;
 		padding: 0.5rem 1.5rem;
 		transition: all 0.3s ease;
@@ -299,15 +323,34 @@ h1 {
 	font-size: 60px;
 	margin-bottom: 1rem;
 	animation: fadeInUp 1s ease;
+	background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+code, .tag, pre {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-weight: 500;
 }
 
 .btn {
+	background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 15px;
+
 	display: inline-block;
-	padding: 15px 30px;
-	background: white;
-	color: $primary;
+	// padding: 15px 30px;
 	text-decoration: none;
-	border-radius: 50px;
+	// border-radius: 50px;
 	font-weight: 600;
 	transition: all 0.3s ease;
 	animation: fadeInUp 1s ease 0.4s;
@@ -315,8 +358,8 @@ h1 {
 	font-size: 18px;
 	@include media($from:$tablet){
 		&:hover {
-			transform: translateY(-3px);
-			box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+			transform: translateY(-2px);
+    		box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
 		}
 	}
 }
@@ -351,7 +394,7 @@ h2 {
 }
 footer {
 	background: $dark;
-	color: $color_2;
+	color: white;
 	text-align: center;
 	padding: 15px;
 	position: absolute;
