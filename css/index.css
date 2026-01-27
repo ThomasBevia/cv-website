@@ -280,6 +280,22 @@
     margin-top: 100px;
   }
 }
+#projets .splide__pagination {
+  bottom: 20px;
+}
+
+.skill-cards {
+  display: grid;
+  grid-gap: 15px;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 15px 20px;
+  align-items: center;
+  flex: 1;
+}
+.skill-cards .skill-card {
+  padding: 20px;
+}
+
 .skill-card {
   display: flex;
   flex-direction: column;
@@ -312,18 +328,6 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-}
-
-.skill-cards {
-  display: grid;
-  grid-gap: 15px;
-  grid-template-columns: repeat(2, 1fr);
-  padding: 15px 20px;
-  align-items: center;
-  flex: 1;
-}
-.skill-cards .skill-card {
-  padding: 20px;
 }
 
 .skill-bar {
@@ -761,6 +765,13 @@ h1 {
   font-size: 60px;
   margin-bottom: 1rem;
   animation: fadeInUp 1s ease;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
   background: var(--gradient-primary);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
