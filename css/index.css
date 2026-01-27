@@ -672,7 +672,7 @@ nav .dark-mode-toggle:active {
   transform: scale(0.95) translateY(-50%);
 }
 nav .icon {
-  transition: transform 0.5s ease;
+  transition: 0.3s ease;
 }
 nav .icon.hidden {
   transform: scale(0) rotate(180deg);
