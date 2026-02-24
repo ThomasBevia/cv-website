@@ -22,6 +22,7 @@
 	border-radius: 10px;
 	box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 	transition: all 0.3s ease;
+	min-height: 190px;
 	p {
 		color: black;
 		display: flex;
@@ -103,13 +104,13 @@
 	.skill-cards{
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
-		max-height: 500px;
+		max-height: 450px;
 		overflow-y: scroll;
 		.skill-card{
 			padding: 15px;
 			grid-gap: 5px;
 			width: 100%;
+			min-height: 125px;
 			h3{
 				margin: 0 0 5px;
 			}

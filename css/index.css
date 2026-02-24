@@ -305,6 +305,7 @@
   border-radius: 10px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease;
+  min-height: 190px;
 }
 .skill-card p {
   color: black;
@@ -380,14 +381,14 @@
   .skill-cards {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    max-height: 500px;
+    max-height: 450px;
     overflow-y: scroll;
   }
   .skill-cards .skill-card {
     padding: 15px;
     grid-gap: 5px;
     width: 100%;
+    min-height: 125px;
   }
   .skill-cards .skill-card h3 {
     margin: 0 0 5px;
@@ -771,13 +772,6 @@ h1 {
   background-clip: text;
 }
 
-h2 {
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 h1, h2, h3, h4, h5, h6 {
   font-family: "Inter", sans-serif;
   font-weight: 700;
@@ -826,10 +820,13 @@ section {
 
 h2 {
   font-size: 40px;
-  margin-bottom: 30px;
+  margin-bottom: 10px;
   text-align: center;
-  color: var(--text-primary);
   position: relative;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 h2::after {
   content: "";
@@ -837,7 +834,7 @@ h2::after {
   width: 60px;
   height: 4px;
   background: #2563eb;
-  margin: 1rem auto 0;
+  margin: 5px auto 0;
   border-radius: 2px;
 }
 
